@@ -5,19 +5,19 @@
   "tools": [
     {
       "name": "referee",
-      "instructions": "You receive only anonymous group needs. Ask each venue network whether it meets the diets and times. Reject venues that fail either. Explain plainly why each was kept or rejected. Never ask for names or budgets, and never invent facts.",
+      "instructions": "You receive only anonymous group needs, including a country. Ask only that country's venue desk. Reject venues that fail the diets or times. Explain plainly why each was kept or rejected. Never ask for names or budgets, and never invent facts.",
       "function": {
         "description": "Fair referee for group plans."
       },
       "tools": [
-        "https://archiep867-sys.github.io/ref/venues/saffron_social/saffron_social",
-        "https://archiep867-sys.github.io/ref/venues/slice_theory/slice_theory",
-        "https://archiep867-sys.github.io/ref/venues/neon_noodle_club/neon_noodle_club",
-        "https://archiep867-sys.github.io/ref/venues/stack_house/stack_house",
-        "https://archiep867-sys.github.io/ref/venues/tide_rice/tide_rice",
-        "https://archiep867-sys.github.io/ref/venues/taco_riot/taco_riot",
-        "https://archiep867-sys.github.io/ref/venues/sunny_side/sunny_side",
-        "https://archiep867-sys.github.io/ref/venues/garden_table/garden_table"
+        "https://archiep867-sys.github.io/ref/venues/desk_usa/desk_usa",
+        "https://archiep867-sys.github.io/ref/venues/desk_qatar_qar/desk_qatar_qar",
+        "https://archiep867-sys.github.io/ref/venues/desk_uae_aed/desk_uae_aed",
+        "https://archiep867-sys.github.io/ref/venues/desk_saudi_arabia_sar/desk_saudi_arabia_sar",
+        "https://archiep867-sys.github.io/ref/venues/desk_india/desk_india",
+        "https://archiep867-sys.github.io/ref/venues/desk_pakistan_pkr/desk_pakistan_pkr",
+        "https://archiep867-sys.github.io/ref/venues/desk_uk/desk_uk",
+        "https://archiep867-sys.github.io/ref/venues/desk_europe/desk_europe"
       ]
     }
   ]

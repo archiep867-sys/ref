@@ -11,7 +11,7 @@ Built for the [Open Agentic Web Challenge](https://cognizant-agenticweb.devpost.
 ## Features
 
 - 2 to 8 friends with editable names
-- Currency switcher by country
+- Currency and sample venues change by country (Qatar uses Al Wakrah)
 - Multiple diets, cravings and time slots across 14 days
 - Approval step before any venue data is loaded
 - Ranked verdict with every option and the reason it lost
@@ -30,7 +30,7 @@ The code picks the winner, not the language model.
 | Site | Contents |
 | --- | --- |
 | `docs/` | The screens, the referee agent network and the browser runtime |
-| `docs/venues` | Eight sample venue agent networks and `venues.json` |
+| `docs/venues` | Country-wise sample venue agent networks and `venues.json` |
 
 The agents are built with [nsDeploy](https://github.com/cognizant-ai-lab/nsdeploy) and run in the browser.
 

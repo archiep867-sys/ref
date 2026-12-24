@@ -1,7 +1,0 @@
-{
-  "protocol": "nsdeploy-agent-mcp/v1",
-  "network": "neon_noodle_club",
-  "front_man": "neon_noodle_club",
-  "available": false,
-  "reason": "This is a static bundle; a public MCP facade requires an application host."
-}

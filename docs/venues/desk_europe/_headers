@@ -1,0 +1,14 @@
+/ref/venues/desk_europe/agent-manifest.json
+  Access-Control-Allow-Origin: *
+/ref/venues/desk_europe/desk_europe.network.json
+  Access-Control-Allow-Origin: *
+/ref/venues/desk_europe/links.json
+  Access-Control-Allow-Origin: *
+/ref/venues/desk_europe/agent-mcp.json
+  Access-Control-Allow-Origin: *
+/ref/venues/desk_europe/.well-known/nsdeploy.json
+  Access-Control-Allow-Origin: *
+/ref/venues/desk_europe/.well-known/nsdeploy-agent.json
+  Access-Control-Allow-Origin: *
+/ref/venues/desk_europe/runtime/sandbox-worker.js
+  Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'

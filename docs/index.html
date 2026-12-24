@@ -40,7 +40,7 @@ small{opacity:.75}
 </main><div class="stripes"></div>
 <script>
 let booted=false,msg="";
-async function load(){msg="Which venues fit this group? "+document.querySelector("#approve pre").textContent;try{const r=await fetch(VENUES+"/venues.json");if(!r.ok)throw 0;V=await r.json()}catch{$("result").innerHTML=`<div class="box">Couldn’t load the venues site. Try approving again.</div>`;return}score();$("agentbox").hidden=false;$("copy").onclick=()=>navigator.clipboard.writeText(msg);if(!booted){booted=true;const {boot}=await import("./runtime/index.js");await boot("#agent-widget",{originUrl:new URL(".",location.href).href,sandboxWorkerUrl:"runtime/sandbox-worker.js"})}}
+async function load(){if($("live").checked)return liveSearch({place:PLACES[cur],people:P,times:common(),currency:C[cur][0],rate:C[cur][1],money,label});msg="Which venues fit this group? "+"country: "+cur+"\n"+document.querySelector("#approve pre").textContent;try{const r=await fetch(VENUES+"/venues.json");if(!r.ok)throw 0;V=(await r.json())[cur]}catch{$("result").innerHTML=`<div class="box">Couldn’t load the venues site. Try approving again.</div>`;return}score();$("agentbox").hidden=false;$("copy").onclick=()=>navigator.clipboard.writeText(msg);if(!booted){booted=true;const {boot}=await import("./runtime/index.js");await boot("#agent-widget",{originUrl:new URL(".",location.href).href,sandboxWorkerUrl:"runtime/sandbox-worker.js"})}}
 const $=id=>document.getElementById(id);
 const C={"USA ($)":["USD",1],"Qatar (QAR)":["QAR",3.64],"UAE (AED)":["AED",3.67],"Saudi Arabia (SAR)":["SAR",3.75],"India (₹)":["INR",88],"Pakistan (PKR)":["PKR",282],"UK (£)":["GBP",.76],"Europe (€)":["EUR",.87]};
 const DIETS=["Vegetarian","Vegan","Halal","Gluten-free","Nut-free"],CRAVE=["Burgers","Sushi","Pizza","Biryani","Ramen","Tacos","Dessert","Coffee"];
@@ -50,7 +50,7 @@ let cur="USA ($)",me=0,day=0;
 const mk=(name,budget,diet,crave,hrs)=>({name,budget,diet:new Set(diet),crave:new Set(crave),free:new Set(hrs.map(h=>"0-"+h))});
 let P=[mk("Aisha",25,["Halal"],["Biryani"],[18,19,20]),mk("Sam",15,["Vegetarian"],["Pizza"],[19,20,21]),mk("Leo",40,[],["Sushi","Ramen"],[17,18,19,20]),mk("Maya",20,[],["Burgers"],[19,20,22])];
 // name, USD per head, diets covered, food, open from, to
-let V=[];const VENUES="https://archiep867-sys.github.io/ref/venues";
+let V=[];const VENUES="https://archiep867-sys.github.io/ref/venues",PLACES={"USA ($)": "New York, USA", "Qatar (QAR)": "Al Wakrah, Qatar", "UAE (AED)": "Dubai, UAE", "Saudi Arabia (SAR)": "Riyadh, Saudi Arabia", "India (₹)": "Mumbai, India", "Pakistan (PKR)": "Karachi, Pakistan", "UK (£)": "London, UK", "Europe (€)": "Lisbon, Europe"};
 const money=u=>new Intl.NumberFormat("en",{style:"currency",currency:C[cur][0],maximumFractionDigits:0}).format(u*C[cur][1]);
 const hr=h=>(h%12||12)+(h<12?"am":"pm");
 const esc=s=>s.replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
@@ -96,10 +96,10 @@ const card=(v,i)=>`<div class="box ${i?"":"win"}"><h3 style="margin:0;font-size:
 ${i?`<p><strong>Why it lost:</strong> ${v.max>w.max?`its worst-off person gives up ${v.max} points, the winner’s only ${w.max}`:v.sum>w.sum?"same worst case, but the group gives up more overall":"tied with the winner, listed second"}.</p>`:""}
 ${v.pain.map(x=>`<div>${x.n}: ${x.t} (${x.s}/100)<div class="bar"><b style="width:${x.s}%"></b></div></div>`).join("")}
 <p>Works at: ${v.times.map(label).join(", ")}</p></div>`;
-$("result").innerHTML=`<h2>${w?"Ref’s call: "+w.n+", "+label(w.times[0]):"No fair play yet"}</h2>
+$("result").innerHTML=`<p>Sample venues in ${PLACES[cur]}</p><h2>${w?"Ref’s call: "+w.n+", "+label(w.times[0]):"No fair play yet"}</h2>
 ${w?card(w,0):`<div class="box">${t.length?"No venue covers every diet at your shared times. Add more free slots.":"You have no time when everyone is free. Each person needs to tap at least one matching slot."}</div>`}
 ${ok.length>1?"<h2>Every other option</h2>"+ok.slice(1).map((v,i)=>card(v,i+1)).join(""):""}
 ${all.some(v=>v.why)?"<h2>Red carded</h2>"+all.filter(v=>v.why).map(v=>`<div class="box out"><strong>🟥 ${v.n}</strong><br>Out: ${v.why}.</div>`).join(""):""}`;
 $("result").scrollIntoView({behavior:"smooth"})}
 tabs();form();
-</script></body></html>
+</script><script src="live.js"></script></body></html>

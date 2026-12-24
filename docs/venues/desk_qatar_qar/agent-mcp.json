@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "desk_qatar_qar",
+  "front_man": "desk_qatar_qar",
+  "available": false,
+  "reason": "This is a static bundle; a public MCP facade requires an application host."
+}

@@ -1,7 +1,0 @@
-{
-  "protocol": "nsdeploy-agent-mcp/v1",
-  "network": "garden_table",
-  "front_man": "garden_table",
-  "available": false,
-  "reason": "This is a static bundle; a public MCP facade requires an application host."
-}

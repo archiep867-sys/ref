@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "desk_europe",
+      "front_man": "desk_europe",
+      "aliases": [
+        "desk_europe"
+      ],
+      "url": "https://archiep867-sys.github.io/ref/venues/desk_europe/desk_europe"
+    }
+  ],
+  "imports": [],
+  "site": "https://archiep867-sys.github.io/ref/venues/desk_europe",
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

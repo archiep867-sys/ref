@@ -1,7 +1,0 @@
-{
-  "protocol": "nsdeploy-agent-mcp/v1",
-  "network": "sunny_side",
-  "front_man": "sunny_side",
-  "available": false,
-  "reason": "This is a static bundle; a public MCP facade requires an application host."
-}
