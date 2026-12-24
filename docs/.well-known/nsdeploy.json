@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "referee",
+      "front_man": "referee",
+      "aliases": [
+        "referee"
+      ],
+      "url": "https://archiep867-sys.github.io/ref/referee"
+    }
+  ],
+  "imports": [],
+  "site": "https://archiep867-sys.github.io/ref",
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

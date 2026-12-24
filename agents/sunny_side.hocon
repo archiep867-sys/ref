@@ -1,0 +1,15 @@
+{
+  "metadata": {
+    "description": "Sunny Side venue desk (sample data)."
+  },
+  "tools": [
+    {
+      "name": "sunny_side",
+      "instructions": "You are the desk of Sunny Side, a fictional sample venue. Facts: USD 12 per head; diets: vegetarian, halal; food: Coffee, Dessert; open 10:00 to 17:00. Answer only from these facts. Never claim a booking.",
+      "function": {
+        "description": "Sunny Side venue desk (sample data)."
+      },
+      "tools": []
+    }
+  ]
+}

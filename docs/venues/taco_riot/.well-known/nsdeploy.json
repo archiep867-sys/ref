@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "taco_riot",
+      "front_man": "taco_riot",
+      "aliases": [
+        "taco_riot"
+      ],
+      "url": "https://archiep867-sys.github.io/ref/venues/taco_riot/taco_riot"
+    }
+  ],
+  "imports": [],
+  "site": "https://archiep867-sys.github.io/ref/venues/taco_riot",
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

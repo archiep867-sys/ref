@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "sunny_side",
+      "front_man": "sunny_side",
+      "aliases": [
+        "sunny_side"
+      ],
+      "url": "https://archiep867-sys.github.io/ref/venues/sunny_side/sunny_side"
+    }
+  ],
+  "imports": [],
+  "site": "https://archiep867-sys.github.io/ref/venues/sunny_side",
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

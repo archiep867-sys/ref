@@ -1,0 +1,14 @@
+/ref/venues/garden_table/agent-manifest.json
+  Access-Control-Allow-Origin: *
+/ref/venues/garden_table/garden_table.network.json
+  Access-Control-Allow-Origin: *
+/ref/venues/garden_table/links.json
+  Access-Control-Allow-Origin: *
+/ref/venues/garden_table/agent-mcp.json
+  Access-Control-Allow-Origin: *
+/ref/venues/garden_table/.well-known/nsdeploy.json
+  Access-Control-Allow-Origin: *
+/ref/venues/garden_table/.well-known/nsdeploy-agent.json
+  Access-Control-Allow-Origin: *
+/ref/venues/garden_table/runtime/sandbox-worker.js
+  Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'

@@ -1,0 +1,15 @@
+{
+  "metadata": {
+    "description": "Garden Table venue desk (sample data)."
+  },
+  "tools": [
+    {
+      "name": "garden_table",
+      "instructions": "You are the desk of Garden Table, a fictional sample venue. Facts: USD 27 per head; diets: vegetarian, vegan, halal, gluten-free, nut-free; food: Pizza, Burgers, Biryani; open 10:00 to 21:00. Answer only from these facts. Never claim a booking.",
+      "function": {
+        "description": "Garden Table venue desk (sample data)."
+      },
+      "tools": []
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "metadata": {
+    "description": "Saffron Social venue desk (sample data)."
+  },
+  "tools": [
+    {
+      "name": "saffron_social",
+      "instructions": "You are the desk of Saffron Social, a fictional sample venue. Facts: USD 18 per head; diets: vegetarian, halal, nut-free; food: Biryani, Dessert; open 12:00 to 23:00. Answer only from these facts. Never claim a booking.",
+      "function": {
+        "description": "Saffron Social venue desk (sample data)."
+      },
+      "tools": []
+    }
+  ]
+}

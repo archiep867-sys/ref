@@ -1,0 +1,15 @@
+{
+  "metadata": {
+    "description": "Stack House venue desk (sample data)."
+  },
+  "tools": [
+    {
+      "name": "stack_house",
+      "instructions": "You are the desk of Stack House, a fictional sample venue. Facts: USD 19 per head; diets: vegetarian, halal, gluten-free; food: Burgers, Coffee; open 12:00 to 22:00. Answer only from these facts. Never claim a booking.",
+      "function": {
+        "description": "Stack House venue desk (sample data)."
+      },
+      "tools": []
+    }
+  ]
+}

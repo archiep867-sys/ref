@@ -1,0 +1,14 @@
+/ref/venues/neon_noodle_club/agent-manifest.json
+  Access-Control-Allow-Origin: *
+/ref/venues/neon_noodle_club/neon_noodle_club.network.json
+  Access-Control-Allow-Origin: *
+/ref/venues/neon_noodle_club/links.json
+  Access-Control-Allow-Origin: *
+/ref/venues/neon_noodle_club/agent-mcp.json
+  Access-Control-Allow-Origin: *
+/ref/venues/neon_noodle_club/.well-known/nsdeploy.json
+  Access-Control-Allow-Origin: *
+/ref/venues/neon_noodle_club/.well-known/nsdeploy-agent.json
+  Access-Control-Allow-Origin: *
+/ref/venues/neon_noodle_club/runtime/sandbox-worker.js
+  Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'

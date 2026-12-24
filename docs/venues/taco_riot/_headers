@@ -1,0 +1,14 @@
+/ref/venues/taco_riot/agent-manifest.json
+  Access-Control-Allow-Origin: *
+/ref/venues/taco_riot/taco_riot.network.json
+  Access-Control-Allow-Origin: *
+/ref/venues/taco_riot/links.json
+  Access-Control-Allow-Origin: *
+/ref/venues/taco_riot/agent-mcp.json
+  Access-Control-Allow-Origin: *
+/ref/venues/taco_riot/.well-known/nsdeploy.json
+  Access-Control-Allow-Origin: *
+/ref/venues/taco_riot/.well-known/nsdeploy-agent.json
+  Access-Control-Allow-Origin: *
+/ref/venues/taco_riot/runtime/sandbox-worker.js
+  Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'

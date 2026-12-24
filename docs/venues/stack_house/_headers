@@ -1,0 +1,14 @@
+/ref/venues/stack_house/agent-manifest.json
+  Access-Control-Allow-Origin: *
+/ref/venues/stack_house/stack_house.network.json
+  Access-Control-Allow-Origin: *
+/ref/venues/stack_house/links.json
+  Access-Control-Allow-Origin: *
+/ref/venues/stack_house/agent-mcp.json
+  Access-Control-Allow-Origin: *
+/ref/venues/stack_house/.well-known/nsdeploy.json
+  Access-Control-Allow-Origin: *
+/ref/venues/stack_house/.well-known/nsdeploy-agent.json
+  Access-Control-Allow-Origin: *
+/ref/venues/stack_house/runtime/sandbox-worker.js
+  Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'

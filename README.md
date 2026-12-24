@@ -20,7 +20,7 @@ Built for the [Open Agentic Web Challenge](https://cognizant-agenticweb.devpost.
 
 1. Each friend fills in the form.
 2. ref shows the anonymous request: party size, shared times, diets and cravings. Names and budgets are not included.
-3. After you approve, venue data loads from a second website.
+3. After you approve, venue data loads from a separate set of agent sites.
 4. Scoring code in the browser removes venues that fail diet or time limits.
 5. Each person gets a compromise score from 0 to 100: the percentage over budget, plus 30 if no craving matches, capped at 100. The lowest worst score wins, and the lowest total breaks ties.
 6. Optionally, you can ask the `referee` agent to cross-check the venues through their agent networks.
@@ -29,8 +29,8 @@ The code picks the winner, not the language model.
 
 | Site | Contents |
 | --- | --- |
-| `dist/referee` | The screens, the referee agent network and the browser runtime |
-| `dist/venues` | Eight sample venue agent networks and `venues.json` |
+| `docs/` | The screens, the referee agent network and the browser runtime |
+| `docs/venues` | Eight sample venue agent networks and `venues.json` |
 
 The agents are built with [nsDeploy](https://github.com/cognizant-ai-lab/nsdeploy) and run in the browser.
 
@@ -59,17 +59,16 @@ Open <http://127.0.0.1:8121>.
 
 The ranking works without a key. The agent chat needs one.
 
-## Deploy to Render
+## Live site
 
-1. Choose two unique site names and set them in `render.yaml`.
-2. Rebuild with those addresses:
+<https://archiep867-sys.github.io/ref/>
+
+GitHub Pages serves the `docs/` folder (Settings > Pages > Deploy from a branch > `main` > `/docs`). To rebuild it:
 
 ```bash
-SITE_URL=https://YOUR-APP.onrender.com VENUES_URL=https://YOUR-VENUES.onrender.com PYTHONPATH=../nsdeploy python make.py
+SITE_URL=https://archiep867-sys.github.io/ref VENUES_URL=https://archiep867-sys.github.io/ref/venues PYTHONPATH=../nsdeploy python make.py
+rm -rf docs && mv dist/referee docs && mv dist/venues docs/venues && touch docs/.nojekyll
 ```
-
-3. Commit and push, including `dist/`.
-4. In Render, choose **New > Blueprint** and select this repo.
 
 ## Project files
 
@@ -79,4 +78,4 @@ SITE_URL=https://YOUR-APP.onrender.com VENUES_URL=https://YOUR-VENUES.onrender.c
 | `make.py` | Writes the agent files and builds both sites |
 | `agents/` | Generated agent definitions (HOCON) |
 | `serve.py` | Local preview server |
-| `render.yaml` | Render configuration |
+| `docs/` | The built site |

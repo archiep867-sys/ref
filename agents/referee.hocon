@@ -1,0 +1,24 @@
+{
+  "metadata": {
+    "description": "Fair referee for group plans."
+  },
+  "tools": [
+    {
+      "name": "referee",
+      "instructions": "You receive only anonymous group needs. Ask each venue network whether it meets the diets and times. Reject venues that fail either. Explain plainly why each was kept or rejected. Never ask for names or budgets, and never invent facts.",
+      "function": {
+        "description": "Fair referee for group plans."
+      },
+      "tools": [
+        "https://archiep867-sys.github.io/ref/venues/saffron_social/saffron_social",
+        "https://archiep867-sys.github.io/ref/venues/slice_theory/slice_theory",
+        "https://archiep867-sys.github.io/ref/venues/neon_noodle_club/neon_noodle_club",
+        "https://archiep867-sys.github.io/ref/venues/stack_house/stack_house",
+        "https://archiep867-sys.github.io/ref/venues/tide_rice/tide_rice",
+        "https://archiep867-sys.github.io/ref/venues/taco_riot/taco_riot",
+        "https://archiep867-sys.github.io/ref/venues/sunny_side/sunny_side",
+        "https://archiep867-sys.github.io/ref/venues/garden_table/garden_table"
+      ]
+    }
+  ]
+}

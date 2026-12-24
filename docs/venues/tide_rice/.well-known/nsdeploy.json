@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "tide_rice",
+      "front_man": "tide_rice",
+      "aliases": [
+        "tide_rice"
+      ],
+      "url": "https://archiep867-sys.github.io/ref/venues/tide_rice/tide_rice"
+    }
+  ],
+  "imports": [],
+  "site": "https://archiep867-sys.github.io/ref/venues/tide_rice",
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

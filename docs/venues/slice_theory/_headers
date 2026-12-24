@@ -1,0 +1,14 @@
+/ref/venues/slice_theory/agent-manifest.json
+  Access-Control-Allow-Origin: *
+/ref/venues/slice_theory/slice_theory.network.json
+  Access-Control-Allow-Origin: *
+/ref/venues/slice_theory/links.json
+  Access-Control-Allow-Origin: *
+/ref/venues/slice_theory/agent-mcp.json
+  Access-Control-Allow-Origin: *
+/ref/venues/slice_theory/.well-known/nsdeploy.json
+  Access-Control-Allow-Origin: *
+/ref/venues/slice_theory/.well-known/nsdeploy-agent.json
+  Access-Control-Allow-Origin: *
+/ref/venues/slice_theory/runtime/sandbox-worker.js
+  Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'

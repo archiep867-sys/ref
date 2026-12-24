@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "stack_house",
+  "front_man": "stack_house",
+  "available": false,
+  "reason": "This is a static bundle; a public MCP facade requires an application host."
+}
