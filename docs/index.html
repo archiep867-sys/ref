@@ -40,7 +40,7 @@ small{opacity:.75}
 </main><div class="stripes"></div>
 <script>
 let booted=false,msg="";
-async function load(){if($("live").checked)return liveSearch({place:PLACES[cur],people:P,times:common(),currency:C[cur][0],rate:C[cur][1],money,label});msg="Which venues fit this group? "+"country: "+cur+"\n"+document.querySelector("#approve pre").textContent;try{const r=await fetch(VENUES+"/venues.json");if(!r.ok)throw 0;V=(await r.json())[cur]}catch{$("result").innerHTML=`<div class="box">Couldn’t load the venues site. Try approving again.</div>`;return}score();$("agentbox").hidden=false;$("copy").onclick=()=>navigator.clipboard.writeText(msg);if(!booted){booted=true;const {boot}=await import("./runtime/index.js");await boot("#agent-widget",{originUrl:new URL(".",location.href).href,sandboxWorkerUrl:"runtime/sandbox-worker.js"})}}
+async function load(){liveSearch({place:PLACES[cur],people:P,times:common(),currency:C[cur][0],rate:C[cur][1],money,label});msg="Which venues fit this group? "+"country: "+cur+"\n"+document.querySelector("#approve pre").textContent;try{const r=await fetch(VENUES+"/venues.json");if(!r.ok)throw 0;V=(await r.json())[cur]}catch{$("result").innerHTML=`<div class="box">Couldn’t load the venues site. Try approving again.</div>`;return}score();$("agentbox").hidden=false;$("copy").onclick=()=>navigator.clipboard.writeText(msg);if(!booted){booted=true;const {boot}=await import("./runtime/index.js");await boot("#agent-widget",{originUrl:new URL(".",location.href).href,sandboxWorkerUrl:"runtime/sandbox-worker.js"})}}
 const $=id=>document.getElementById(id);
 const C={"USA ($)":["USD",1],"Qatar (QAR)":["QAR",3.64],"UAE (AED)":["AED",3.67],"Saudi Arabia (SAR)":["SAR",3.75],"India (₹)":["INR",88],"Pakistan (PKR)":["PKR",282],"UK (£)":["GBP",.76],"Europe (€)":["EUR",.87]};
 const DIETS=["Vegetarian","Vegan","Halal","Gluten-free","Nut-free"],CRAVE=["Burgers","Sushi","Pizza","Biryani","Ramen","Tacos","Dessert","Coffee"];
@@ -81,7 +81,7 @@ const crave=[...new Set(P.flatMap(p=>[...p.crave]))].sort();
 $("approve").innerHTML=`<h2>Only this leaves the chat</h2><div class="box"><pre>party size: ${P.length}
 shared times: ${t.map(label).join(", ")||"none"}
 diet needs: ${diets.map(a=>a.join(" × ")).join(", ")||"none"}
-cravings: ${crave.join(", ")||"any"}</pre><p>No names. No budgets. Load the venue agents from the second site?</p><div class="row"><button class="on" id="yes">Approve and load venues</button><button id="no">Not yet</button></div></div>`;
+cravings: ${crave.join(", ")||"any"}</pre><p>No names. No budgets. Search Google Maps for your city and cravings, and load the venue agents?</p><div class="row"><button class="on" id="yes">Approve and load venues</button><button id="no">Not yet</button></div></div>`;
 $("approve").scrollIntoView({behavior:"smooth"})}
 function score(){const t=common();
 const all=V.map(([n,price,ds,food,a,z])=>{const times=t.filter(([,h])=>h>=a&&h<z);

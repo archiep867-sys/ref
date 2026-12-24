@@ -49,7 +49,7 @@ swap('$("result").innerHTML=`<h2>', '$("result").innerHTML=`<p>Sample venues in 
 swap('<section id="approve"></section>', '<section id="approve"></section><section id="agentbox" hidden><h2>Cross-check with the referee agent</h2><div class="box"><p>Add your model key in AI model settings, then paste the anonymous request.</p><button id="copy">Copy anonymous request</button><div id="agent-widget" style="margin-top:12px"></div></div></section>')
 swap('The venue network is simulated in this page.', 'Venue data loads from a second website.')
 swap('<script>', '<script>\nlet booted=false,msg="";\nasync function load(){msg="Which venues fit this group? "+"country: "+cur+"\\n"+document.querySelector("#approve pre").textContent;try{const r=await fetch(VENUES+"/venues.json");if(!r.ok)throw 0;V=(await r.json())[cur]}catch{$("result").innerHTML=`<div class="box">Couldn’t load the venues site. Try approving again.</div>`;return}score();$("agentbox").hidden=false;$("copy").onclick=()=>navigator.clipboard.writeText(msg);if(!booted){booted=true;const {boot}=await import("./runtime/index.js");await boot("#agent-widget",{originUrl:new URL(".",location.href).href,sandboxWorkerUrl:"runtime/sandbox-worker.js"})}}')
-swap('async function load(){msg=', 'async function load(){if($("live").checked)return liveSearch({place:PLACES[cur],people:P,times:common(),currency:C[cur][0],rate:C[cur][1],money,label});msg=')
+swap('async function load(){msg=', 'async function load(){liveSearch({place:PLACES[cur],people:P,times:common(),currency:C[cur][0],rate:C[cur][1],money,label});msg=')
 swap('</body>', '<script src="live.js"></script></body>')
 (R/"dist/referee/live.js").write_text((R/"live.js").read_text())
 (R/"dist/referee/index.html").write_text(page)
