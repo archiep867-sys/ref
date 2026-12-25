@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "desk_uae_aed",
+      "front_man": "desk_uae_aed",
+      "aliases": [
+        "desk_uae_aed"
+      ],
+      "url": "https://ref-places.ref-venue-api-archie.workers.dev/desk_uae_aed/desk_uae_aed"
+    }
+  ],
+  "imports": [],
+  "site": "https://ref-places.ref-venue-api-archie.workers.dev/desk_uae_aed",
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

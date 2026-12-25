@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "desk_usa",
+      "front_man": "desk_usa",
+      "aliases": [
+        "desk_usa"
+      ],
+      "url": "https://ref-places.ref-venue-api-archie.workers.dev/desk_usa/desk_usa"
+    }
+  ],
+  "imports": [],
+  "site": "https://ref-places.ref-venue-api-archie.workers.dev/desk_usa",
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

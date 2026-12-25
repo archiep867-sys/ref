@@ -1,0 +1,14 @@
+/desk_uae_aed/agent-manifest.json
+  Access-Control-Allow-Origin: *
+/desk_uae_aed/desk_uae_aed.network.json
+  Access-Control-Allow-Origin: *
+/desk_uae_aed/links.json
+  Access-Control-Allow-Origin: *
+/desk_uae_aed/agent-mcp.json
+  Access-Control-Allow-Origin: *
+/desk_uae_aed/.well-known/nsdeploy.json
+  Access-Control-Allow-Origin: *
+/desk_uae_aed/.well-known/nsdeploy-agent.json
+  Access-Control-Allow-Origin: *
+/desk_uae_aed/runtime/sandbox-worker.js
+  Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'

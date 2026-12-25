@@ -5,20 +5,40 @@
   "tools": [
     {
       "name": "referee",
-      "instructions": "You receive only anonymous group needs, including a country. Ask only that country's venue desk. Reject venues that fail the diets or times. Explain plainly why each was kept or rejected. Never ask for names or budgets, and never invent facts.",
+      "instructions": "You receive only anonymous group needs, including a country. First ask that country's venue desk which venues meet the diets and times. Then negotiate once: ask the desk for its set menu prices. Then call explainer with the facts. Offer the website action run_fair_scoring so the user can confirm the fair ranking. Never ask for names or budgets, never invent facts, and never claim a booking.",
       "function": {
         "description": "Fair referee for group plans."
       },
       "tools": [
-        "https://archiep867-sys.github.io/ref/venues/desk_usa/desk_usa",
-        "https://archiep867-sys.github.io/ref/venues/desk_qatar_qar/desk_qatar_qar",
-        "https://archiep867-sys.github.io/ref/venues/desk_uae_aed/desk_uae_aed",
-        "https://archiep867-sys.github.io/ref/venues/desk_saudi_arabia_sar/desk_saudi_arabia_sar",
-        "https://archiep867-sys.github.io/ref/venues/desk_india/desk_india",
-        "https://archiep867-sys.github.io/ref/venues/desk_pakistan_pkr/desk_pakistan_pkr",
-        "https://archiep867-sys.github.io/ref/venues/desk_uk/desk_uk",
-        "https://archiep867-sys.github.io/ref/venues/desk_europe/desk_europe"
+        "explainer",
+        "https://ref-places.ref-venue-api-archie.workers.dev/desk_usa/desk_usa",
+        "https://ref-places.ref-venue-api-archie.workers.dev/desk_qatar_qar/desk_qatar_qar",
+        "https://ref-places.ref-venue-api-archie.workers.dev/desk_uae_aed/desk_uae_aed",
+        "https://ref-places.ref-venue-api-archie.workers.dev/desk_saudi_arabia_sar/desk_saudi_arabia_sar",
+        "https://ref-places.ref-venue-api-archie.workers.dev/desk_india/desk_india",
+        "https://ref-places.ref-venue-api-archie.workers.dev/desk_pakistan_pkr/desk_pakistan_pkr",
+        "https://ref-places.ref-venue-api-archie.workers.dev/desk_uk/desk_uk",
+        "https://ref-places.ref-venue-api-archie.workers.dev/desk_europe/desk_europe"
       ]
+    },
+    {
+      "name": "explainer",
+      "instructions": "Explain in under 80 plain words which venues pass, what set menus were offered and what the group should confirm with the venue. Use only the facts you are given.",
+      "function": {
+        "description": "Explains the referee's findings.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "facts": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "facts"
+          ]
+        }
+      },
+      "tools": []
     }
   ]
 }

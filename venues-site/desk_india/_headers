@@ -1,0 +1,14 @@
+/desk_india/agent-manifest.json
+  Access-Control-Allow-Origin: *
+/desk_india/desk_india.network.json
+  Access-Control-Allow-Origin: *
+/desk_india/links.json
+  Access-Control-Allow-Origin: *
+/desk_india/agent-mcp.json
+  Access-Control-Allow-Origin: *
+/desk_india/.well-known/nsdeploy.json
+  Access-Control-Allow-Origin: *
+/desk_india/.well-known/nsdeploy-agent.json
+  Access-Control-Allow-Origin: *
+/desk_india/runtime/sandbox-worker.js
+  Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'

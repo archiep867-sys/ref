@@ -19,7 +19,7 @@
     "byok_router": "https://api.openai.com/v1"
   },
   "allowed_peers": [
-    "https://archiep867-sys.github.io"
+    "https://ref-places.ref-venue-api-archie.workers.dev"
   ],
   "peer_policy": {
     "mode": "open",

@@ -5,7 +5,7 @@
   "tools": [
     {
       "name": "desk_uk",
-      "instructions": "You are the desk for fictional sample venues in London, UK. Brick Lane Slice: USD 14 per head; diets: vegetarian, vegan, halal; food: Pizza, Dessert; open 11:00 to 23:00. Saffron Arches: USD 18 per head; diets: vegetarian, halal, nut-free; food: Biryani, Dessert; open 12:00 to 23:00. Camden Noodle Yard: USD 22 per head; diets: vegetarian, vegan, halal, nut-free; food: Ramen, Sushi; open 17:00 to 23:00. Kettle and Bun: USD 19 per head; diets: vegetarian, halal, gluten-free; food: Burgers, Coffee; open 10:00 to 22:00. Southbank Tacos: USD 16 per head; diets: vegetarian, vegan, halal, gluten-free; food: Tacos; open 12:00 to 23:00. Answer only from these facts. Never claim a booking.",
+      "instructions": "You are the desk for fictional sample venues in London, UK. Brick Lane Slice: USD 14 per head; diets: vegetarian, vegan, halal; food: Pizza, Dessert; open 11:00 to 23:00. Saffron Arches: USD 18 per head; diets: vegetarian, halal, nut-free; food: Biryani, Dessert; open 12:00 to 23:00. Camden Noodle Yard: USD 22 per head; diets: vegetarian, vegan, halal, nut-free; food: Ramen, Sushi; open 17:00 to 23:00. Kettle and Bun: USD 19 per head; diets: vegetarian, halal, gluten-free; food: Burgers, Coffee; open 10:00 to 22:00. Southbank Tacos: USD 16 per head; diets: vegetarian, vegan, halal, gluten-free; food: Tacos; open 12:00 to 23:00. Set menus per head in USD, offered when a group asks: Brick Lane Slice 10, Saffron Arches 14, Camden Noodle Yard 16, Kettle and Bun 14, Southbank Tacos 12. Answer only from these facts. Never claim a booking.",
       "function": {
         "description": "Sample venue desk for London, UK."
       },

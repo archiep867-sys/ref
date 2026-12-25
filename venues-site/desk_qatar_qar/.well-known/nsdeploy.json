@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "desk_qatar_qar",
+      "front_man": "desk_qatar_qar",
+      "aliases": [
+        "desk_qatar_qar"
+      ],
+      "url": "https://ref-places.ref-venue-api-archie.workers.dev/desk_qatar_qar/desk_qatar_qar"
+    }
+  ],
+  "imports": [],
+  "site": "https://ref-places.ref-venue-api-archie.workers.dev/desk_qatar_qar",
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

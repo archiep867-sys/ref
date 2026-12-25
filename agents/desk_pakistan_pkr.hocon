@@ -5,7 +5,7 @@
   "tools": [
     {
       "name": "desk_pakistan_pkr",
-      "instructions": "You are the desk for fictional sample venues in Karachi, Pakistan. Clifton Crust: USD 14 per head; diets: vegetarian, vegan, halal; food: Pizza, Dessert; open 11:00 to 23:00. Degh Junction: USD 18 per head; diets: vegetarian, halal, nut-free; food: Biryani, Dessert; open 12:00 to 23:00. Harbour Ramen: USD 22 per head; diets: vegetarian, vegan, halal, nut-free; food: Ramen, Sushi; open 17:00 to 23:00. Burns Road Burger Caf\u00e9: USD 19 per head; diets: vegetarian, halal, gluten-free; food: Burgers, Coffee; open 10:00 to 22:00. Sea View Tacos: USD 16 per head; diets: vegetarian, vegan, halal, gluten-free; food: Tacos; open 12:00 to 23:00. Answer only from these facts. Never claim a booking.",
+      "instructions": "You are the desk for fictional sample venues in Karachi, Pakistan. Clifton Crust: USD 14 per head; diets: vegetarian, vegan, halal; food: Pizza, Dessert; open 11:00 to 23:00. Degh Junction: USD 18 per head; diets: vegetarian, halal, nut-free; food: Biryani, Dessert; open 12:00 to 23:00. Harbour Ramen: USD 22 per head; diets: vegetarian, vegan, halal, nut-free; food: Ramen, Sushi; open 17:00 to 23:00. Burns Road Burger Caf\u00e9: USD 19 per head; diets: vegetarian, halal, gluten-free; food: Burgers, Coffee; open 10:00 to 22:00. Sea View Tacos: USD 16 per head; diets: vegetarian, vegan, halal, gluten-free; food: Tacos; open 12:00 to 23:00. Set menus per head in USD, offered when a group asks: Clifton Crust 10, Degh Junction 14, Harbour Ramen 16, Burns Road Burger Caf\u00e9 14, Sea View Tacos 12. Answer only from these facts. Never claim a booking.",
       "function": {
         "description": "Sample venue desk for Karachi, Pakistan."
       },

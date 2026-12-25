@@ -18,21 +18,12 @@ Built for the [Open Agentic Web Challenge](https://cognizant-agenticweb.devpost.
 
 ## How it works
 
-1. Each friend fills in the form.
-2. ref shows the anonymous request: party size, shared times, diets and cravings. Names and budgets are not included.
-3. After you approve, venue data loads from a separate set of agent sites.
-4. Scoring code in the browser removes venues that fail diet or time limits.
-5. Each person gets a compromise score from 0 to 100: the percentage over budget, plus 30 if no craving matches, capped at 100. The lowest worst score wins, and the lowest total breaks ties.
-6. Optionally, you can ask the `referee` agent to cross-check the venues through their agent networks.
+1. Approve sends only anonymous needs to the `referee` agent.
+2. The referee contacts a venue desk on a second origin (Cloudflare) and asks for set menus.
+3. A second agent, `explainer`, sums up the findings.
+4. The `run_fair_scoring` website action returns the verdict computed by rules in the browser.
 
-The code picks the winner, not the language model.
-
-| Site | Contents |
-| --- | --- |
-| `docs/` | The screens, the referee agent network and the browser runtime |
-| `docs/venues` | Country-wise sample venue agent networks and `venues.json` |
-
-The agents are built with [nsDeploy](https://github.com/cognizant-ai-lab/nsdeploy) and run in the browser.
+The rules also run without a model key. Demo venues are made up.
 
 ## Run it locally
 

@@ -35,12 +35,12 @@ small{opacity:.75}
 <div class="box"><div class="row"><button id="less" aria-label="Remove a person">−</button><strong id="count"></strong><button id="more" aria-label="Add a person">+</button></div><div class="row" id="tabs"></div></div>
 <div class="box" id="form"></div>
 <button class="go" id="ask">Send to ref</button>
-<section id="approve"></section><section id="agentbox" hidden><h2>Cross-check with the referee agent</h2><div class="box"><p>Add your model key in AI model settings, then paste the anonymous request.</p><button id="copy">Copy anonymous request</button><div id="agent-widget" style="margin-top:12px"></div></div></section><section id="result" aria-live="polite"></section>
+<section id="approve"></section><section id="agentbox" hidden><h2>Ask the referee</h2><div class="box"><p>The anonymous request goes to the referee when you approve. First time: add your model key in AI model settings, then press Send.</p><button id="copy">Copy anonymous request</button><div id="agent-widget" style="margin-top:12px"></div></div></section><section id="result" aria-live="polite"></section>
 <p><small>Prototype: venues, prices and exchange rates are made-up or approximate sample data. Venue data loads from a second website.</small></p>
 </main><div class="stripes"></div>
 <script>
 let booted=false,msg="";
-async function load(){liveSearch({place:PLACES[cur],people:P,times:common(),currency:C[cur][0],rate:C[cur][1],money,label});msg="Which venues fit this group? "+"country: "+cur+"\n"+document.querySelector("#approve pre").textContent;try{const r=await fetch(VENUES+"/venues.json");if(!r.ok)throw 0;V=(await r.json())[cur]}catch{$("result").innerHTML=`<div class="box">Couldn’t load the venues site. Try approving again.</div>`;return}score();$("agentbox").hidden=false;$("copy").onclick=()=>navigator.clipboard.writeText(msg);if(!booted){booted=true;const {boot}=await import("./runtime/index.js");await boot("#agent-widget",{originUrl:new URL(".",location.href).href,sandboxWorkerUrl:"runtime/sandbox-worker.js"})}}
+async function load(){liveSearch({place:PLACES[cur],people:P,times:common(),currency:C[cur][0],rate:C[cur][1],money,label});msg="Which venues fit this group? "+"country: "+cur+"\n"+document.querySelector("#approve pre").textContent;try{const r=await fetch(VENUES+"/venues.json");if(!r.ok)throw 0;V=(await r.json())[cur]}catch{$("result").innerHTML=`<div class="box">Couldn’t load the venues site. Try approving again.</div>`;return}score();$("agentbox").hidden=false;$("copy").onclick=()=>navigator.clipboard.writeText(msg);if(!booted){booted=(async()=>{const {boot}=await import("./runtime/index.js");const app=await boot("#agent-widget",{originUrl:new URL(".",location.href).href,sandboxWorkerUrl:"runtime/sandbox-worker.js"});app.actions.register({name:"run_fair_scoring",description:"Run the fair scoring rules on this page and return the anonymous verdict.",inputSchema:{type:"object",properties:{}},effect:"read",execute:async()=>window.verdict})})()}await booted;const i=document.querySelector("#ns-input"),go=document.querySelector("#ns-send");if(i&&go){i.value=msg.replaceAll(String.fromCharCode(10),"; ");i.dispatchEvent(new Event("input",{bubbles:true}));if(!go.disabled)go.click()}}
 const $=id=>document.getElementById(id);
 const C={"USA ($)":["USD",1],"Qatar (QAR)":["QAR",3.64],"UAE (AED)":["AED",3.67],"Saudi Arabia (SAR)":["SAR",3.75],"India (₹)":["INR",88],"Pakistan (PKR)":["PKR",282],"UK (£)":["GBP",.76],"Europe (€)":["EUR",.87]};
 const DIETS=["Vegetarian","Vegan","Halal","Gluten-free","Nut-free"],CRAVE=["Burgers","Sushi","Pizza","Biryani","Ramen","Tacos","Dessert","Coffee"];
@@ -50,7 +50,7 @@ let cur="USA ($)",me=0,day=0;
 const mk=(name,budget,diet,crave,hrs)=>({name,budget,diet:new Set(diet),crave:new Set(crave),free:new Set(hrs.map(h=>"0-"+h))});
 let P=[mk("Aisha",25,["Halal"],["Biryani"],[18,19,20]),mk("Sam",15,["Vegetarian"],["Pizza"],[19,20,21]),mk("Leo",40,[],["Sushi","Ramen"],[17,18,19,20]),mk("Maya",20,[],["Burgers"],[19,20,22])];
 // name, USD per head, diets covered, food, open from, to
-let V=[];const VENUES="https://archiep867-sys.github.io/ref/venues",PLACES={"USA ($)": "New York, USA", "Qatar (QAR)": "Al Wakrah, Qatar", "UAE (AED)": "Dubai, UAE", "Saudi Arabia (SAR)": "Riyadh, Saudi Arabia", "India (₹)": "Mumbai, India", "Pakistan (PKR)": "Karachi, Pakistan", "UK (£)": "London, UK", "Europe (€)": "Lisbon, Europe"};
+let V=[];const VENUES="https://ref-places.ref-venue-api-archie.workers.dev",PLACES={"USA ($)": "New York, USA", "Qatar (QAR)": "Al Wakrah, Qatar", "UAE (AED)": "Dubai, UAE", "Saudi Arabia (SAR)": "Riyadh, Saudi Arabia", "India (₹)": "Mumbai, India", "Pakistan (PKR)": "Karachi, Pakistan", "UK (£)": "London, UK", "Europe (€)": "Lisbon, Europe"};
 const money=u=>new Intl.NumberFormat("en",{style:"currency",currency:C[cur][0],maximumFractionDigits:0}).format(u*C[cur][1]);
 const hr=h=>(h%12||12)+(h<12?"am":"pm");
 const esc=s=>s.replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
@@ -81,25 +81,25 @@ const crave=[...new Set(P.flatMap(p=>[...p.crave]))].sort();
 $("approve").innerHTML=`<h2>Only this leaves the chat</h2><div class="box"><pre>party size: ${P.length}
 shared times: ${t.map(label).join(", ")||"none"}
 diet needs: ${diets.map(a=>a.join(" × ")).join(", ")||"none"}
-cravings: ${crave.join(", ")||"any"}</pre><p>No names. No budgets. Search Google Maps for your city and cravings, and load the venue agents?</p><div class="row"><button class="on" id="yes">Approve and load venues</button><button id="no">Not yet</button></div></div>`;
+cravings: ${crave.join(", ")||"any"}</pre><p>No names. No budgets. Load the venue agents from the second site?</p><div class="row"><button class="on" id="yes">Approve and load venues</button><button id="no">Not yet</button></div></div>`;
 $("approve").scrollIntoView({behavior:"smooth"})}
 function score(){const t=common();
-const all=V.map(([n,price,ds,food,a,z])=>{const times=t.filter(([,h])=>h>=a&&h<z);
+const all=V.map(([n,price,ds,food,a,z,sm])=>{const pay=sm&&P.some(p=>price>p.budget)?sm:price;const worst=c=>Math.max(...P.map(p=>Math.min(100,Math.round(Math.max(0,c-p.budget)/Math.max(p.budget,1)*100)+(p.crave.size&&!food.some(f=>p.crave.has(f))?30:0))));const times=t.filter(([,h])=>h>=a&&h<z);
 const miss=DIETS.filter((x,i)=>!ds.includes(i)&&P.some(p=>p.diet.has(x)));
 const why=[miss.length?"can’t do "+miss.join(", ").toLowerCase():"",times.length?"":"not open at any time you all share"].filter(Boolean).join("; ");
-const pain=P.map((p,i)=>{const over=Math.max(0,price-p.budget),noc=p.crave.size&&!food.some(f=>p.crave.has(f));
+const pain=P.map((p,i)=>{const over=Math.max(0,pay-p.budget),noc=p.crave.size&&!food.some(f=>p.crave.has(f));
 return{n:nm(p,i),s:Math.min(100,Math.round(over/Math.max(p.budget,1)*100)+(noc?30:0)),t:[over?"pays "+money(over)+" over budget":"",noc?"misses their craving":""].filter(Boolean).join(" and ")||"gives up nothing"}});
-return{n,price,food,times,why,pain,max:Math.max(...pain.map(x=>x.s)),sum:pain.reduce((s,x)=>s+x.s,0)}});
+return{n,price:pay,list:price,before:worst(price),food,times,why,pain,max:Math.max(...pain.map(x=>x.s)),sum:pain.reduce((s,x)=>s+x.s,0)}});
 const ok=all.filter(v=>!v.why).sort((a,b)=>a.max-b.max||a.sum-b.sum),w=ok[0];
 const card=(v,i)=>`<div class="box ${i?"":"win"}"><h3 style="margin:0;font-size:${i?22:40}px">${i?"#"+(i+1)+" ":""}${v.n}</h3>
-<p>${money(v.price)} a head, ${v.food.join(" and ").toLowerCase()}</p>
+<p>${money(v.price)} a head${v.price<v.list?" on the set menu (listed "+money(v.list)+")":""}, ${v.food.join(" and ").toLowerCase()}</p>
 ${i?`<p><strong>Why it lost:</strong> ${v.max>w.max?`its worst-off person gives up ${v.max} points, the winner’s only ${w.max}`:v.sum>w.sum?"same worst case, but the group gives up more overall":"tied with the winner, listed second"}.</p>`:""}
 ${v.pain.map(x=>`<div>${x.n}: ${x.t} (${x.s}/100)<div class="bar"><b style="width:${x.s}%"></b></div></div>`).join("")}
 <p>Works at: ${v.times.map(label).join(", ")}</p></div>`;
 $("result").innerHTML=`<p>Sample venues in ${PLACES[cur]}</p><h2>${w?"Ref’s call: "+w.n+", "+label(w.times[0]):"No fair play yet"}</h2>
-${w?card(w,0):`<div class="box">${t.length?"No venue covers every diet at your shared times. Add more free slots.":"You have no time when everyone is free. Each person needs to tap at least one matching slot."}</div>`}
+${w&&w.price<w.list?`<div class="box"><strong>Negotiation round:</strong> ${w.n} offered a set menu. The worst compromise went from ${w.before} to ${w.max}.</div>`:""}${w?card(w,0):`<div class="box">${t.length?"No venue covers every diet at your shared times. Add more free slots.":"You have no time when everyone is free. Each person needs to tap at least one matching slot."}</div>`}
 ${ok.length>1?"<h2>Every other option</h2>"+ok.slice(1).map((v,i)=>card(v,i+1)).join(""):""}
 ${all.some(v=>v.why)?"<h2>Red carded</h2>"+all.filter(v=>v.why).map(v=>`<div class="box out"><strong>🟥 ${v.n}</strong><br>Out: ${v.why}.</div>`).join(""):""}`;
-$("result").scrollIntoView({behavior:"smooth"})}
+window.verdict=w?{winner:w.n,time:label(w.times[0]),pricePerHeadUSD:w.price,setMenu:w.price<w.list,worstCompromise:w.max}:{winner:null};$("result").scrollIntoView({behavior:"smooth"})}
 tabs();form();
 </script><script src="live.js"></script></body></html>

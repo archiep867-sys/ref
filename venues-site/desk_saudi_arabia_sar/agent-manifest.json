@@ -1,0 +1,63 @@
+{
+  "brand": "Desk Saudi Arabia Sar",
+  "networks": [
+    {
+      "name": "desk_saudi_arabia_sar",
+      "front_man": "desk_saudi_arabia_sar",
+      "hocon": "./desk_saudi_arabia_sar.network.json",
+      "description": "Sample venue desk for Riyadh, Saudi Arabia.",
+      "tags": [
+        "deployed",
+        "nsdeploy"
+      ],
+      "sample_queries": []
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.openai.com/v1",
+    "mock": false,
+    "byok_router": "https://api.openai.com/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "open",
+    "deny_origins": [],
+    "note": "Public agent sites are reachable like web pages; credentials and capabilities do not transfer."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "desk_saudi_arabia_sar",
+    "front_man": "desk_saudi_arabia_sar",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0ea5e9"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "desk_saudi_arabia_sar",
+        "front_man": "desk_saudi_arabia_sar",
+        "aliases": [
+          "desk_saudi_arabia_sar"
+        ],
+        "url": "https://ref-places.ref-venue-api-archie.workers.dev/desk_saudi_arabia_sar/desk_saudi_arabia_sar"
+      }
+    ],
+    "imports": [],
+    "site": "https://ref-places.ref-venue-api-archie.workers.dev/desk_saudi_arabia_sar",
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "desk_pakistan_pkr",
+      "front_man": "desk_pakistan_pkr",
+      "aliases": [
+        "desk_pakistan_pkr"
+      ],
+      "url": "https://ref-places.ref-venue-api-archie.workers.dev/desk_pakistan_pkr/desk_pakistan_pkr"
+    }
+  ],
+  "imports": [],
+  "site": "https://ref-places.ref-venue-api-archie.workers.dev/desk_pakistan_pkr",
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

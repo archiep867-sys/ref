@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "desk_india",
+      "front_man": "desk_india",
+      "aliases": [
+        "desk_india"
+      ],
+      "url": "https://ref-places.ref-venue-api-archie.workers.dev/desk_india/desk_india"
+    }
+  ],
+  "imports": [],
+  "site": "https://ref-places.ref-venue-api-archie.workers.dev/desk_india",
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
