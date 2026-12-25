@@ -43,7 +43,7 @@ const $=id=>document.getElementById(id);
 const C={"USA ($)":["USD",1],"Qatar (QAR)":["QAR",3.64],"UAE (AED)":["AED",3.67],"Saudi Arabia (SAR)":["SAR",3.75],"India (₹)":["INR",88],"Pakistan (PKR)":["PKR",282],"UK (£)":["GBP",.76],"Europe (€)":["EUR",.87]};
 const DIETS=["Vegetarian","Vegan","Halal","Gluten-free","Nut-free"],CRAVE=["Burgers","Sushi","Pizza","Biryani","Ramen","Tacos","Dessert","Coffee"];
 const HOURS=[10,11,12,13,14,15,16,17,18,19,20,21,22,23];
-const DAYS=[...Array(14)].map((_,i)=>new Date(Date.UTC(2026,11,24+i)).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",timeZone:"UTC"}));
+const DAYS=[...Array(14)].map((_,i)=>new Date(Date.now()+i*864e5).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"}));
 let cur="USA ($)",me=0,day=0;
 const mk=(name,budget,diet,crave,hrs)=>({name,budget,diet:new Set(diet),crave:new Set(crave),free:new Set(hrs.map(h=>"0-"+h))});
 let P=[mk("Aisha",25,["Halal"],["Biryani"],[18,19,20]),mk("Sam",15,["Vegetarian"],["Pizza"],[19,20,21]),mk("Leo",40,[],["Sushi","Ramen"],[17,18,19,20]),mk("Maya",20,[],["Burgers"],[19,20,22])];
