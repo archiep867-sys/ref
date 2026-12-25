@@ -102,4 +102,4 @@ ${ok.length>1?"<h2>Every other option</h2>"+ok.slice(1).map((v,i)=>card(v,i+1)).
 ${all.some(v=>v.why)?"<h2>Red carded</h2>"+all.filter(v=>v.why).map(v=>`<div class="box out"><strong>🟥 ${v.n}</strong><br>Out: ${v.why}.</div>`).join(""):""}`;
 window.verdict=w?{winner:w.n,time:label(w.times[0]),pricePerHeadUSD:w.price,setMenu:w.price<w.list,worstCompromise:w.max}:{winner:null};$("result").scrollIntoView({behavior:"smooth"})}
 tabs();form();
-</script><script src="live.js"></script></body></html>
+</script><script>window.liveSearch=()=>{}</script></body></html>
