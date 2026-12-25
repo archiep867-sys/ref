@@ -1,7 +1,7 @@
 // Real places for the chosen country, via the Worker. The key stays on the Worker.
 (()=>{
 const $=id=>document.getElementById(id);
-const WORKER="";
+const WORKER="https://ref-places.ref-venue-api-archie.workers.dev";
 const area=document.createElement("section");$("result").before(area);
 const openAt=(p,d,h)=>{const per=p.regularOpeningHours?.periods;if(!per)return null;const t=((4+d)%7)*24+h;
 return per.some(x=>{if(!x.close)return true;const a=x.open.day*24+x.open.hour+(x.open.minute||0)/60;let z=x.close.day*24+x.close.hour+(x.close.minute||0)/60;if(z<=a)z+=168;return(t>=a&&t<z)||(t+168>=a&&t+168<z)})};
